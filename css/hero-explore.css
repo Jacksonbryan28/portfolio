@@ -24,10 +24,14 @@
   transform: translateX(-50%);
   font-size: 0.8125rem;
   white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
   view-transition-name: explore-bar;
 }
 
 .explore-bar a {
+  flex: none;
   padding: 0.45em 0.95em;
   border-radius: 999px;
   color: var(--muted);
