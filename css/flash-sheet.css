@@ -105,3 +105,25 @@
   font-weight: 400;
   font-size: 0.875rem;
 }
+
+/* The flame wall spans the whole sheet. Its SVG has no viewBox, so the
+   pattern tiles at a fixed size and simply repeats to fill the width. */
+.flash-piece--wall {
+  grid-column: 1 / -1;
+  padding-inline: 0;
+}
+
+.flash-piece--wall figcaption {
+  padding-inline: clamp(20px, 3vw, 36px);
+}
+
+.flash-piece .flame-wall {
+  max-height: none;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flash-piece--wall:hover svg {
+    transform: none;
+  }
+}
