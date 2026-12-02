@@ -1,0 +1,3 @@
+name = "now-playing"
+main = "now-playing.js"
+compatibility_date = "2026-11-01"

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now playing prototypes | Jackson Bryan</title>
+  <meta name="robots" content="noindex">
+  <!-- Leave both empty for mock data. See worker/README.md to go live. -->
+  <meta name="now-playing-endpoint" content="">
+  <meta name="now-playing-lastfm" content="">
+  <!-- shared:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=b494a7a2">
+  <!-- /shared:head -->
+  <script src="js/now-playing.js?v=30e391b6" defer></script>
+</head>
+<body>
+
+  <!-- shared:header -->
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Jackson Bryan</a>
+      <ul>
+        <li><a href="index.html#projects">Work</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- /shared:header -->
+
+  <main class="np-lab">
+    <p class="eyebrow">Prototype</p>
+    <h1>Now playing</h1>
+    <p>Three ways to show what I'm listening to on Spotify. These run on made-up songs for now. Use the buttons to play, pause, stop or skip, and every widget follows along.</p>
+
+    <div class="np-lab__controls" role="group" aria-label="Mock player">
+      <span>Mock player</span>
+      <button type="button" data-mock="play" aria-pressed="true">Playing</button>
+      <button type="button" data-mock="pause" aria-pressed="false">Paused</button>
+      <button type="button" data-mock="stop" aria-pressed="false">Nothing on</button>
+      <button type="button" data-mock="next">Next song</button>
+    </div>
+
+    <section>
+      <h2>1. Spinning vinyl</h2>
+      <p>The album art is the record's label. It spins at 33&frac13; rpm while a song plays, and the tonearm lifts off when nothing is on. The rim picks up the cover's color.</p>
+      <div class="np-lab__stage" id="vinyl"></div>
+    </section>
+
+    <section>
+      <h2>2. "Listening" status</h2>
+      <p>A small light next to my name in the header, live on every page. It pulses in the cover's color while a song plays. Tap it for a mini player card.</p>
+      <div class="np-lab__stage">
+        <button type="button" class="button button--secondary" id="open-card">Open the card in the header &uarr;</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Equalizer bars</h2>
+      <p>Bars that dance while a song plays and settle when it stops. Spotify no longer shares a song's energy or tempo with new apps, so the motion is generated rather than measured. It's tuned to feel like music, with bass bars that move slower and a soft pulse on the beat.</p>
+      <div class="np-lab__stage" id="bars"></div>
+    </section>
+  </main>
+
+  <!-- shared:footer -->
+  <footer>
+    <p>&copy; 2026 Jackson Bryan</p>
+    <ul>
+      <li><a href="https://github.com/jacksonbryan28">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/jacksonbryan28/">LinkedIn</a></li>
+      <li><a href="mailto:jacksonbryan280@gmail.com">Email</a></li>
+    </ul>
+  </footer>
+  <!-- /shared:footer -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      NowPlaying.mountVinyl(document.getElementById('vinyl'));
+      NowPlaying.mountDot();
+      NowPlaying.mountBars(document.getElementById('bars'));
+
+      const buttons = document.querySelectorAll('[data-mock]');
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        NowPlaying.mock[b.dataset.mock]();
+      }));
+      // Keep the pressed state in step with the player, including when a song
+      // ends and the next one starts.
+      NowPlaying.subscribe((t) => {
+        const on = { playing: 'play', paused: 'pause', idle: 'stop' }[t.state];
+        buttons.forEach((b) => b.dataset.mock !== 'next' && b.setAttribute('aria-pressed', String(b.dataset.mock === on)));
+      });
+      if (NowPlaying.source !== 'mock') document.querySelector('.np-lab__controls').hidden = true;
+
+      document.getElementById('open-card').addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.scrollTo({ top: 0 });
+        document.querySelector('.np-dot').click();
+      });
+    });
+  </script>
+
+</body>
+</html>
