@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Hero explorations (prototype only)
+   Loaded by hero-a.html and hero-b.html, never by the live home page, so
+   nothing here can change the current site. Pick a direction, then fold the
+   winner into styles.css and delete this file.
+   ========================================================================== */
+
+/* --- Exploration switcher ---------------------------------------------- */
+
+.explore-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.08);
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  view-transition-name: explore-bar;
+}
+
+.explore-bar a {
+  padding: 0.45em 0.95em;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.explore-bar a:hover {
+  color: var(--text);
+}
+
+.explore-bar a[aria-current="page"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ==========================================================================
+   Direction A: "Untangle"
+   The headline sits over a band of threads that start knotted on the left
+   and resolve into calm parallel lines on the right: complex work made
+   simple. The pointer (or a finger) combs the threads straight where it
+   passes, and scrolling straightens them a little more.
+   ========================================================================== */
+
+#hero.hero-a {
+  position: relative;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(40px, 7vw, 96px) var(--gutter) 0;
+}
+
+.hero-a h1 {
+  max-width: 14ch;
+}
+
+.hero-a__lede {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  justify-content: start;
+  justify-items: start;
+}
+
+#hero .hero-a__lede p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+@media (min-width: 900px) {
+  .hero-a__lede {
+    grid-template-columns: minmax(0, 52ch) auto;
+  }
+}
+
+/* The band runs edge to edge, past the content column. */
+.untangle {
+  position: relative;
+  width: 100vw;
+  height: clamp(180px, 24vw, 300px);
+  margin: clamp(16px, 3vw, 40px) 0 clamp(48px, 8vw, 96px) calc(50% - 50vw);
+  touch-action: pan-y;
+}
+
+/* A soft wash of the accent where the threads come out straight. */
+.untangle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 70% at 82% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(30% 60% at 12% 50%, color-mix(in srgb, #ff7a45 10%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.untangle canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hero p.untangle__labels {
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Direction B: "Contact strip"
+   A personal hero built around a film photograph. The photo sits in a
+   vertical strip of 35mm film, with sprocket holes, edge printing and the
+   neighbouring frames peeking in. It "develops" when the page loads, a warm
+   light leak follows the pointer, and the strip advances as you scroll.
+   ========================================================================== */
+
+#hero.hero-b {
+  display: grid;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(32px, 6vw, 96px) var(--gutter) clamp(48px, 8vw, 96px);
+}
+
+.hero-b h1 {
+  max-width: 14ch;
+}
+
+.hero-b__text p:not(.eyebrow) {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+.hero-b__hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+/* A small exposed-frame dot, like the "frame counter" on a film camera. */
+.hero-b__hello::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #e2632b;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #e2632b 20%, transparent);
+}
+
+@media (min-width: 900px) {
+  .hero-b {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+/* Phone: the photo comes first, a little smaller, so the person leads. */
+@media (max-width: 899px) {
+  .hero-b__strip-wrap {
+    order: -1;
+    width: min(78vw, 380px);
+    margin-inline: auto;
+  }
+}
+
+.hero-b__strip-wrap {
+  perspective: 1200px;
+}
+
+/* The strip is taller than its window: the frames above and below the
+   main one are cropped and fade out at the edges. */
+.film {
+  --film: #17120e;
+  --edge-ink: #e9a23b;
+  --hole: var(--bg);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5.4;
+  border-radius: 6px;
+  background: var(--film);
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .film {
+    --film: #2b2119;
+  }
+}
+
+.film__track {
+  position: absolute;
+  inset: -40% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-inline: 13%;
+  justify-content: center;
+  transform: translateY(var(--advance, 0px));
+  will-change: transform;
+}
+
+/* Sprocket holes down both sides. */
+.film::before,
+.film::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 5%;
+  background: var(--hole);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='5' width='10' height='12' rx='2'/%3E%3C/svg%3E") repeat-y center / 100% auto;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='5' width='10' height='12' rx='2'/%3E%3C/svg%3E") repeat-y center / 100% auto;
+  background-position: 0 var(--advance, 0px);
+  -webkit-mask-position: 0 var(--advance, 0px);
+  mask-position: 0 var(--advance, 0px);
+}
+
+.film::before { left: 2.5%; }
+.film::after { right: 2.5%; }
+
+/* Edge printing, written up the rebate like a real negative. */
+#hero p.film__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  margin: 0;
+  color: var(--edge-ink);
+  font: 600 clamp(8px, 0.9vw, 10px) / 1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.film__edge--left { left: 8.2%; transform: rotate(180deg); }
+.film__edge--right { right: 8.2%; }
+
+.film__frame {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  background: #2a1d14;
+}
+
+.film__frame--fogged {
+  background:
+    radial-gradient(80% 60% at 20% 80%, #ff8a3d, transparent 70%),
+    radial-gradient(70% 70% at 90% 30%, #c2261b, transparent 70%),
+    #3b1a10;
+  opacity: 0.85;
+}
+
+.film__frame--next {
+  background:
+    radial-gradient(60% 50% at 70% 30%, #6b4a33, transparent 70%),
+    #2a1d14;
+}
+
+.film__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Grain. The scan already has its own; this faint extra layer flickers a
+   few times a second so the photo feels like it's projected, not printed. */
+.film__frame--main::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Warm light leak that drifts toward the pointer. */
+.film__leak {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(45% 40% at var(--leak-x, 85%) var(--leak-y, 15%), rgb(255 120 50 / 0.45), rgb(255 60 30 / 0.12) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  transition: background-position 0.3s;
+  pointer-events: none;
+}
+
+.hero-b__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font: 0.75rem / 1.4 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .film__frame--main::after {
+    animation: grain 0.6s steps(4) infinite;
+  }
+
+  /* The print develops: overexposed and soft, then settling into place. */
+  .film__frame--main img {
+    animation: develop 2.2s 0.2s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  }
+
+  .film__leak {
+    animation: leak-in 2.4s 0.4s ease-out both;
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6%, 4%); }
+  50% { transform: translate(5%, -7%); }
+  75% { transform: translate(-3%, -4%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes develop {
+  from {
+    filter: sepia(0.6) saturate(0.2) contrast(0.6) brightness(1.9) blur(6px);
+  }
+}
+
+@keyframes leak-in {
+  from { opacity: 0; }
+}
