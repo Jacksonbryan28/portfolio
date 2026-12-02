@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Exploration C: "Flash"
+   The whole home page restyled with traditional tattoo flash and fantasy
+   art: parchment paper, bold black ink outlines, a red / mustard / teal
+   palette, ribbon banners and hard offset shadows. Loaded by hero-c.html
+   only. The art is original SVG drawn for this page.
+   ========================================================================== */
+
+html.theme-flash {
+  --ink: #1a1410;
+  --paper: #f1e4c8;
+  --paper-2: #f6ead0;
+  --red: #c8352b;
+  --red-deep: #8e2119;
+  --gold: #e9a825;
+  --gold-deep: #b8861b;
+  --teal: #2f6f6a;
+
+  --bg: var(--paper);
+  --surface: #e6d6b4;
+  --text: var(--ink);
+  --muted: #5b4b3c;
+  --line: var(--ink);
+  --accent: var(--red);
+  --on-accent: var(--paper-2);
+  --radius: 10px;
+  --font-banner: "Pirata One", "UnifrakturCook", serif;
+  color-scheme: light;
+}
+
+/* Flash lives on paper, so this direction stays light in dark mode too. */
+html.theme-flash body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 50% 0%, var(--paper-2), var(--paper) 60%, #e7d5ae);
+  background-attachment: fixed;
+}
+
+html.theme-flash header {
+  border-bottom: 3px solid var(--ink);
+}
+
+html.theme-flash header nav .logo::before {
+  content: "\2726";
+  margin-right: 0.4em;
+  color: var(--red);
+}
+
+/* Buttons become bold stickers with a hard ink shadow. */
+.theme-flash .button {
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-flash .button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.theme-flash .button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* --- Hero -------------------------------------------------------------- */
+
+#hero.hero-c {
+  display: grid;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(32px, 6vw, 88px) var(--gutter) clamp(48px, 8vw, 96px);
+}
+
+@media (min-width: 900px) {
+  #hero.hero-c {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-c__art {
+    order: -1;
+    width: min(72vw, 340px);
+    margin-inline: auto;
+  }
+}
+
+/* Eyebrow as a little ribbon banner. */
+#hero .hero-c__ribbon {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.25rem 18px;
+  padding: 0.15em 0.9em 0.2em;
+  border: 3px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+  font: 400 1.25rem / 1.2 var(--font-banner);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.hero-c__ribbon::before,
+.hero-c__ribbon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  z-index: -1;
+  width: 26px;
+  height: 100%;
+  border: 3px solid var(--ink);
+  background: var(--gold-deep);
+}
+
+.hero-c__ribbon::before {
+  left: -20px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%);
+}
+
+.hero-c__ribbon::after {
+  right: -20px;
+  clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%);
+}
+
+.hero-c h1 {
+  max-width: 13ch;
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+/* "simple." gets the flash-lettering treatment: red fill, ink outline,
+   hard drop shadow. */
+.hero-c h1 em {
+  font-style: normal;
+  color: var(--red);
+  -webkit-text-stroke: 0.035em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.06em 0 var(--ink);
+}
+
+#hero .hero-c__text > p:not(.hero-c__ribbon) {
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
+}
+
+/* --- Hero emblem ------------------------------------------------------- */
+
+.flash-emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fe-flames,
+.fe-heart,
+.fe-dagger,
+.fe-tip,
+.fe-banner,
+.fe-fl {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fe-heart {
+  transform-origin: 50% 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Load: the flames rise, the heart lands, the dagger goes in, the banner
+     unrolls from the middle. */
+  .fe-flames { animation: fe-rise 0.7s 0.15s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  .fe-heart { animation: fe-land 0.6s 0.05s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .fe-dagger,
+  .fe-tip { animation: fe-stab 0.5s 0.6s cubic-bezier(0.5, 0, 0.2, 1.4) both; }
+  .fe-banner { animation: fe-unroll 0.6s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .fe-spark { animation: fe-twinkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .fe-spark:nth-child(2) { animation-delay: -0.8s; }
+  .fe-spark:nth-child(3) { animation-delay: -1.6s; }
+  .fe-spark:nth-child(4) { animation-delay: -2.4s; }
+  .fe-drop { animation: fe-drip 4.5s 2s ease-in infinite; transform-box: fill-box; }
+  .fe-fl { animation: fe-flicker 2.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .fe-flames > g:nth-child(2n) .fe-fl { animation-duration: 1.9s; }
+
+  /* Hover: the heart beats and the dagger pushes a little deeper. */
+  .hero-c__art:hover .fe-heart { animation: fe-beat 0.9s ease-in-out infinite; }
+  .hero-c__art:hover .fe-dagger,
+  .hero-c__art:hover .fe-tip { transform: translate(6px, 10px); transition: transform 0.25s cubic-bezier(0.5, 0, 0.2, 1.6); }
+  .fe-dagger,
+  .fe-tip { transition: transform 0.4s ease; }
+}
+
+@keyframes fe-rise { from { opacity: 0; transform: translateY(30px) scaleY(0.6); } }
+@keyframes fe-land { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } }
+@keyframes fe-stab { from { opacity: 0; translate: -60px -100px; } }
+@keyframes fe-unroll { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
+@keyframes fe-twinkle { 0%, 100% { scale: 1; } 50% { scale: 0.55; rotate: 20deg; } }
+@keyframes fe-drip {
+  0%, 55% { transform: translateY(0) scale(0.2); opacity: 0; }
+  65% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(70px) scale(0.9); opacity: 0; }
+}
+@keyframes fe-flicker { to { transform: scaleY(1.06) scaleX(0.96); } }
+@keyframes fe-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.06); } 30% { transform: scale(0.99); } 45% { transform: scale(1.04); } }
+
+/* --- Selected work: flash sheets --------------------------------------- */
+
+.theme-flash #projects h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 800;
+}
+
+.theme-flash #projects h2::before,
+.theme-flash #projects h2::after {
+  content: "";
+  flex: 1;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1 C15 5 17 6 21 7 C17 8 15 9 14 13 C13 9 11 8 7 7 C11 6 13 5 14 1Z' fill='%23e9a825' stroke='%231a1410' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center / auto 100%;
+}
+
+.theme-flash #projects h2::before {
+  flex: 0 0 28px;
+}
+
+.theme-flash .project-card a {
+  position: relative;
+  padding: 14px 14px 18px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+}
+
+/* Each sheet sits a touch off square, like flash pinned to a shop wall. */
+.theme-flash .project-card:nth-of-type(1) a { rotate: -0.6deg; }
+.theme-flash .project-card:nth-of-type(2) a { rotate: 0.5deg; }
+.theme-flash .project-card:nth-of-type(3) a { rotate: 0.3deg; }
+
+.theme-flash .project-card a:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.theme-flash .project-card__media {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+}
+
+/* A sticker stamps onto the corner on hover. */
+.theme-flash .project-card a::after {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: -18px;
+  width: 64px;
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Ccircle r='28' fill='%23c8352b' stroke='%231a1410' stroke-width='4'/%3E%3Cpath d='M0 -18 C3 -5 5 -3 18 0 C5 3 3 5 0 18 C-3 5 -5 3 -18 0 C-5 -3 -3 -5 0 -18Z' fill='%23e9a825' stroke='%231a1410' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  transform: scale(1.6) rotate(-40deg);
+  transition: opacity 0.15s, transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+  pointer-events: none;
+}
+
+.theme-flash .project-card:nth-of-type(2) a::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Ccircle r='28' fill='%232f6f6a' stroke='%231a1410' stroke-width='4'/%3E%3Cpath d='M0 -16 C-10 -16 -16 -8 -16 0 C-16 9 -9 16 0 16 C-6 12 -9 6 -9 0 C-9 -7 -6 -12 0 -16Z' fill='%23f6ead0' stroke='%231a1410' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+.theme-flash .project-card:nth-of-type(3) a::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Ccircle r='28' fill='%23e9a825' stroke='%231a1410' stroke-width='4'/%3E%3Cpath d='M0 14 C-14 4 -18 -4 -14 -10 C-10 -16 -3 -14 0 -8 C3 -14 10 -16 14 -10 C18 -4 14 4 0 14Z' fill='%23c8352b' stroke='%231a1410' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.theme-flash .project-card a:hover::after {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+}
+
+.theme-flash .project-card p {
+  color: var(--muted);
+}
+
+/* Tags become little ink-outlined flash labels in the three colours. */
+.theme-flash .tags li {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.theme-flash .tags li:nth-child(3n + 1) { background: color-mix(in srgb, var(--red) 22%, var(--paper-2)); }
+.theme-flash .tags li:nth-child(3n + 2) { background: color-mix(in srgb, var(--gold) 30%, var(--paper-2)); }
+.theme-flash .tags li:nth-child(3n + 3) { background: color-mix(in srgb, var(--teal) 22%, var(--paper-2)); }
+
+/* --- Footer: a row of flames ------------------------------------------- */
+
+.theme-flash footer {
+  position: relative;
+  border-top: 3px solid var(--ink);
+}
+
+.theme-flash footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M6 26 C2 18 8 12 10 4 C13 12 16 12 15 6 C21 12 22 20 20 26Z M24 26 C21 19 26 15 28 9 C30 15 34 16 33 12 C37 17 36 22 34 26Z' fill='%23c8352b' stroke='%231a1410' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x left bottom / auto 100%;
+}
